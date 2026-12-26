@@ -1,0 +1,38 @@
+name: try-doc
+# A quick look at KitionAI/kition-doc at the commit in the file `ref`.
+on:
+  push:
+    branches: [try-doc]
+permissions:
+  contents: read
+concurrency:
+  group: try-doc
+  cancel-in-progress: true
+env:
+  CARGO_TERM_COLOR: never
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: clippy, run: 'cargo clippy -p kition-doc-docx -p kdm-model -p kition-doc-engine -p kition-doc-kit --all-targets -- -D warnings' }
+          - { name: docx, run: 'cargo test -p kition-doc-docx -p kdm-model --no-fail-fast' }
+          - { name: engine, run: 'cargo test -p kition-doc-engine --no-fail-fast' }
+          - { name: kit, run: 'cargo test -p kition-doc-kit --no-fail-fast' }
+          - { name: wasm, run: 'rustup target add wasm32-unknown-unknown && curl -sSfL https://rustwasm.github.io/wasm-pack/installer/init.sh | sh && wasm-pack build bindings/wasm --target web --release --no-typescript --out-dir ../../out' }
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ref
+        run: echo "sha=$(cat ref)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with: { repository: KitionAI/kition-doc, ref: '${{ steps.ref.outputs.sha }}', path: kition-doc }
+      - uses: actions/checkout@v4
+        with: { repository: KitionAI/kition-resources, path: kition-resources }
+      - run: ${{ matrix.run }}
+        working-directory: kition-doc
+      - if: matrix.name == 'wasm'
+        uses: actions/upload-artifact@v4
+        with: { name: engine, path: kition-doc/out }
