@@ -17,7 +17,7 @@ The kits' code, issues and pull requests live in their own repositories:
 | doc | [KitionAI/kition-doc](https://github.com/KitionAI/kition-doc) | `.github/workflows/doc.yml` |
 | film | [KitionAI/kition-film](https://github.com/KitionAI/kition-film) | `.github/workflows/film.yml` |
 | html | [KitionAI/kition-html](https://github.com/KitionAI/kition-html) | `.github/workflows/html.yml` |
-| layout | [KitionAI/kition-layout](https://github.com/KitionAI/kition-layout) | `.github/workflows/layout.yml` |
+| design | [KitionAI/kition-design](https://github.com/KitionAI/kition-design) | `.github/workflows/design.yml` |
 | motion | [KitionAI/kition-motion](https://github.com/KitionAI/kition-motion) | `.github/workflows/motion.yml` |
 | note | [KitionAI/kition-note](https://github.com/KitionAI/kition-note) | `.github/workflows/note.yml` |
 | pdf | [KitionAI/kition-pdf](https://github.com/KitionAI/kition-pdf) | `.github/workflows/pdf.yml` |
@@ -26,7 +26,7 @@ The kits' code, issues and pull requests live in their own repositories:
 | sheet | [KitionAI/kition-sheet](https://github.com/KitionAI/kition-sheet) | `.github/workflows/sheet.yml` |
 | slide | [KitionAI/kition-slide](https://github.com/KitionAI/kition-slide) | `.github/workflows/slide.yml` |
 | table | [KitionAI/kition-table](https://github.com/KitionAI/kition-table) | `.github/workflows/table.yml` |
-| vector | [KitionAI/kition-vector](https://github.com/KitionAI/kition-vector) | `.github/workflows/vector.yml` |
+| music | [KitionAI/kition-music](https://github.com/KitionAI/kition-music) | `.github/workflows/music.yml` |
 
 A run is started by Kition's `scripts/kit-ci.sh` (`gh workflow run <kit>.yml -f sha=<commit>`)
 and is named `<kit> <commit>`; the plan job's artifact `tested` (`tested.json`) names the

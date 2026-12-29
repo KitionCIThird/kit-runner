@@ -1,15 +1,15 @@
-name: vector
+name: music
 
 # Runs Kition's kit CI (KitionAI/kition .github/workflows/kit-ci.yml at main) for one commit of
-# the public repository KitionAI/kition-vector. Written by Kition's scripts/kit-ci-runner-repo.mjs;
-# started by Kition's scripts/kit-ci.sh (gh workflow run vector.yml -f sha=<commit>), which finds
-# the run by its name. A newer dispatch for vector cancels the older one.
+# the public repository KitionAI/kition-music. Written by Kition's scripts/kit-ci-runner-repo.mjs;
+# started by Kition's scripts/kit-ci.sh (gh workflow run music.yml -f sha=<commit>), which finds
+# the run by its name. A newer dispatch for music cancels the older one.
 
 on:
   workflow_dispatch:
     inputs:
       sha:
-        description: The commit of KitionAI/kition-vector to test (the full 40-character SHA)
+        description: The commit of KitionAI/kition-music to test (the full 40-character SHA)
         required: true
         type: string
       ref_note:
@@ -18,19 +18,19 @@ on:
         type: string
         default: ''
 
-run-name: vector ${{ inputs.sha }}
+run-name: music ${{ inputs.sha }}
 
 permissions:
   contents: read
 
 concurrency:
-  group: vector
+  group: music
   cancel-in-progress: true
 
 jobs:
   ci:
     uses: KitionAI/kition/.github/workflows/kit-ci.yml@main
     with:
-      kit: vector
-      repository: KitionAI/kition-vector
+      kit: music
+      repository: KitionAI/kition-music
       ref: ${{ inputs.sha }}
