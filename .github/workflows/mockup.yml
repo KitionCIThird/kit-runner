@@ -1,15 +1,15 @@
-name: design
+name: mockup
 
 # Runs Kition's kit CI (KitionAI/kition .github/workflows/kit-ci.yml at main) for one commit of
-# the public repository KitionAI/kition-design. Written by Kition's scripts/kit-ci-runner-repo.mjs;
-# started by Kition's scripts/kit-ci.sh (gh workflow run design.yml -f sha=<commit>), which finds
-# the run by its name. A newer dispatch for design cancels the older one.
+# the public repository KitionAI/kition-mockup. Written by Kition's scripts/kit-ci-runner-repo.mjs;
+# started by Kition's scripts/kit-ci.sh (gh workflow run mockup.yml -f sha=<commit>), which finds
+# the run by its name. A newer dispatch for mockup cancels the older one.
 
 on:
   workflow_dispatch:
     inputs:
       sha:
-        description: The commit of KitionAI/kition-design to test (the full 40-character SHA)
+        description: The commit of KitionAI/kition-mockup to test (the full 40-character SHA)
         required: true
         type: string
       ref_note:
@@ -18,19 +18,19 @@ on:
         type: string
         default: ''
 
-run-name: design ${{ inputs.sha }}
+run-name: mockup ${{ inputs.sha }}
 
 permissions:
   contents: read
 
 concurrency:
-  group: design
+  group: mockup
   cancel-in-progress: true
 
 jobs:
   ci:
     uses: KitionAI/kition/.github/workflows/kit-ci.yml@main
     with:
-      kit: design
-      repository: KitionAI/kition-design
+      kit: mockup
+      repository: KitionAI/kition-mockup
       ref: ${{ inputs.sha }}

@@ -13,7 +13,7 @@ The kits' code, issues and pull requests live in their own repositories:
 | --- | --- | --- |
 | board | [KitionAI/kition-board](https://github.com/KitionAI/kition-board) | `.github/workflows/board.yml` |
 | cad | [KitionAI/kition-cad](https://github.com/KitionAI/kition-cad) | `.github/workflows/cad.yml` |
-| design | [KitionAI/kition-design](https://github.com/KitionAI/kition-design) | `.github/workflows/design.yml` |
+| mockup | [KitionAI/kition-mockup](https://github.com/KitionAI/kition-mockup) | `.github/workflows/mockup.yml` |
 | doc | [KitionAI/kition-doc](https://github.com/KitionAI/kition-doc) | `.github/workflows/doc.yml` |
 | film | [KitionAI/kition-film](https://github.com/KitionAI/kition-film) | `.github/workflows/film.yml` |
 | html | [KitionAI/kition-html](https://github.com/KitionAI/kition-html) | `.github/workflows/html.yml` |
